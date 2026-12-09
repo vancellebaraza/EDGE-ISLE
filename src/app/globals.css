@@ -232,6 +232,56 @@
   }
 }
 
+/* ------------------------------------------------------------------
+   Background paths (components/ui/background-paths.tsx): the two line layers drift as a whole
+   with a slow transform loop. Compositor only. Paused until the section is on screen, and
+   removed under reduced motion (the lines then simply sit still).
+   ------------------------------------------------------------------ */
+@keyframes paths-drift-a {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) rotate(-1.5deg);
+  }
+  to {
+    transform: translate3d(1.5%, 1%, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes paths-drift-b {
+  from {
+    transform: translate3d(1.5%, 1%, 0) rotate(1.2deg);
+  }
+  to {
+    transform: translate3d(-1.5%, -1%, 0) rotate(-1.2deg);
+  }
+}
+
+.paths-layer {
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-play-state: paused;
+}
+
+.paths-layer-a {
+  animation-name: paths-drift-a;
+  animation-duration: 44s;
+}
+
+.paths-layer-b {
+  animation-name: paths-drift-b;
+  animation-duration: 56s;
+}
+
+[data-paths-running="true"] .paths-layer {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paths-layer {
+    animation: none;
+  }
+}
+
 /* Everything motion-related is off under reduced motion: final states show immediately */
 @media (prefers-reduced-motion: reduce) {
   *,
