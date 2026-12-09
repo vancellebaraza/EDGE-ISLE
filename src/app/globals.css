@@ -1,26 +1,159 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   Edge Isle design tokens (docs/design-system.md)
+   ------------------------------------------------------------------ */
+@theme {
+  --color-brand: #f15a22; /* buttons, highlights, shapes, large headings only */
+  --color-brand-hover: #d94a15; /* hover/pressed (black label still 4.9:1) */
+  --color-ink: #000000; /* text, dark bands */
+  --color-ink-soft: #231f20; /* the logo's rich black: dark cards on black bands */
+  --color-grey: #86878a; /* captions on dark, dividers. Never body text on white */
+  --color-grey-700: #4a4b4e; /* secondary text on white (AA) */
+  --color-grey-100: #f2f2f2; /* light band, MediaSlot fill */
+  --color-grey-25: #c8c7c7; /* approved 25% grey logo background */
+  --color-grey-40: #a7a5a6; /* approved 40% grey logo background */
+  --color-paper: #ffffff;
+
+  --container-site: 80rem;
 }
 
+/* Fonts come from next/font (see layout.tsx). `inline` so the var() resolves at use. */
+@theme inline {
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   shadcn variables mapped to our tokens (light only: the site alternates
+   white and black bands instead of using a dark theme)
+   ------------------------------------------------------------------ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #f15a22; /* orange button... */
+  --primary-foreground: #000000; /* ...with a black label (6.2:1) */
+  --secondary: #000000;
+  --secondary-foreground: #ffffff;
+  --muted: #f2f2f2;
+  --muted-foreground: #4a4b4e;
+  --accent: #f2f2f2;
+  --accent-foreground: #000000;
+  --destructive: #000000; /* errors are black text with an orange icon, never orange text */
+  --border: #c8c7c7;
+  --input: #86878a;
+  --ring: #f15a22;
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: auto; /* no page-wide smooth scroll */
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold;
+    line-height: 1.05;
+  }
+
+  h1,
+  h2 {
+    @apply uppercase;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 9vw, 6.5rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  /* Visible focus: 2px orange ring + 2px offset */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* Orange disappears on orange backgrounds and on dark bands it is fine,
+     so keep a white ring where the element sits on a brand-coloured fill. */
+  .bg-brand :focus-visible,
+  .bg-brand:focus-visible {
+    outline-color: var(--color-ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Skip link: hidden until focused */
+  .skip-link {
+    @apply bg-ink absolute top-2 left-2 z-[100] -translate-y-[200%] px-4 py-3 text-base font-semibold text-white;
+  }
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+
+  /* Eyebrow / tagline: tracked uppercase */
+  .eyebrow {
+    @apply font-display text-sm font-semibold tracking-[0.3em] uppercase;
+  }
+}
+
+/* Everything motion-related is off under reduced motion: final states show immediately */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "edge-isle",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "edge-isle"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+  // M14 adds: R2 bucket NEXT_INC_CACHE_R2_BUCKET, D1 NEXT_TAG_CACHE_D1, env.staging, custom domain.
+}
