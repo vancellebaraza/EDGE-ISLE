@@ -242,5 +242,7 @@ export const PUBLISHED_POST_COUNT = 0;
 export const INSIGHTS_LIVE = PUBLISHED_POST_COUNT >= INSIGHTS_MIN_POSTS;
 
 export function whatsappUrl(message = "Hi Edge Isle, I'd like to talk about a project."): string {
-  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  // NEXT_PUBLIC_WHATSAPP_NUMBER (digits, country code first) overrides the brief's number if set.
+  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || CONTACT.whatsappNumber;
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
