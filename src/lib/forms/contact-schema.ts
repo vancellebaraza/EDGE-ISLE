@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { FormResult } from "@/lib/forms/result";
 
 /**
  * The enquiry form's rules. Imported by the form (inline errors, via React Hook Form) and by the
@@ -43,12 +44,4 @@ export interface ContactSubmission extends ContactValues {
   source: string;
 }
 
-export type ContactResult =
-  | { status: "success" }
-  | {
-      status: "error";
-      /** Friendly, shown above the button. */
-      message: string;
-      /** Per-field messages when server validation fails. */
-      fieldErrors?: Partial<Record<keyof ContactValues, string>>;
-    };
+export type ContactResult = FormResult<keyof ContactValues>;

@@ -34,7 +34,7 @@ The brief cites a **"2025 Agency Profile"** and a **"2025 portfolio deck"**. We 
 2. **Brand orange:** the brief says `#F15A22`. The master logo PDF renders as `#F1481D` (likely a CMYK-to-RGB conversion difference). The site and the extracted logo files use `#F15A22`. Please confirm.
 3. **Office hours** for the contact page and the LocalBusiness schema.
 4. **Map pin** for Milestone Building, Ridgeways (Google Maps link).
-5. **KES budget bands** for the forms (proposed: under 250k · 250k–500k · 500k–1M · 1M–3M · 3M+ · not sure yet).
+5. **KES budget bands** for the forms (proposed: under 250k · 250k–500k · 500k–1M · 1M–3M · 3M+ · not sure yet). Until Edge Isle confirms them, and the "how you heard about us" options, the Start a project form uses free-text fields for both.
 6. **Branding methods** offered (embroidery, screen print, DTF, sublimation, laser engraving…?).
 7. **Newsletter** in phase 1: yes or no? Brevo or Mailchimp?
 8. **Response-time promise** in auto-replies: is "within 1 business day" OK?
