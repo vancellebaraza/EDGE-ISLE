@@ -12,7 +12,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Edge Isle on WhatsApp (opens in a new tab)"
-      className="fixed right-4 bottom-4 z-30 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgb(0_0_0/0.35)] ring-1 ring-black/10 transition-[transform,background-color] duration-150 ease-(--ease-out) hover:bg-[#1ebe5b] active:scale-[0.96] md:right-6 md:bottom-6"
+      className="wa-float fixed right-4 bottom-4 z-30 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgb(0_0_0/0.35)] ring-1 ring-black/10 transition-[transform,background-color] duration-150 ease-(--ease-out) hover:bg-[#1ebe5b] active:scale-[0.96] md:right-6 md:bottom-6"
     >
       <svg
         viewBox="0 0 24 24"
