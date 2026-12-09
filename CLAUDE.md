@@ -24,7 +24,7 @@ You are building the website for **Edge Isle Group** (edgeisle.co.ke), a Nairobi
 | Forms | Server Actions + Zod + React Hook Form. Cloudflare Turnstile. Resend emails Edge Isle and sends the visitor an auto-reply |
 | Quote basket | Zustand with `persist` (localStorage), no login |
 | Analytics | GA4 behind a consent banner |
-| Motion | `motion/react` for reveals and count-up, CSS for the rest. GSAP only in the Golf band |
+| Motion | `motion/react` for reveals and count-up, CSS for the rest. GSAP + Lenis only for the hero and Golf band parallax and the site-wide smooth scroll |
 | Fonts | `next/font/google`: Barlow Condensed (headings), Inter (body) |
 | Package manager | pnpm, Node 22.12+. On Windows, run everything inside WSL |
 
@@ -35,7 +35,7 @@ Do not add a database, auth, another state library, another component library or
 - Keep `pnpm dev` running so Vance can watch changes at localhost:3000.
 - For anything bigger than one file, list the files you will touch first. Read current Next 16, Sanity and Tailwind v4 docs (`node_modules/next/dist/docs/`) instead of relying on memory.
 - UI work: use the matching `emilkowalski/skills` skill in `.claude/skills/` (buttons, focus, motion).
-- **Parallax** (`parallax-scroll-effect` skill) is approved for **one place only**: the homepage Golf band (`src/components/ui/parallax-scrolling.tsx`, mounted from `src/components/home/golf-band.tsx`). `smoothScroll={false}`, loaded with `next/dynamic`, grey placeholder layers until real photos exist, static under `prefers-reduced-motion`. Don't mount it elsewhere without asking.
+- **Parallax** (`parallax-scroll-effect` skill) is approved for **two places only**: the homepage hero (`src/components/home/hero.tsx`, layers in `hero-layers/`, optional `hero-video.tsx`) and the Golf band (`src/components/ui/parallax-scrolling.tsx` via `golf-band.tsx`, `next/dynamic`). Both are static under `prefers-reduced-motion`. **Lenis** smooth scroll is approved site-wide: one instance in `components/site/smooth-scroll.tsx`, driven by the GSAP ticker, off under reduced motion. Don't add parallax or another Lenis elsewhere without asking.
 - Keep `docs/content-gaps.md` current.
 
 ## 4. Code standards

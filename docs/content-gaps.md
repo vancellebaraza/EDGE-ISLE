@@ -58,3 +58,4 @@ Every place the skeleton shows a `[CONTENT NEEDED: ...]` note or a `MediaSlot` m
 ## Things the 2020 profile says that must NOT appear on the site
 
 Old phone numbers (0724 75 77 16, +254 768 367300), info@edgeislegroup.com, the Feruzi, Kiambu Road address, the old 4-service list (B2B Sales & Marketing is now part of Strategy & Marketing Communications), the "68% of consumers" statistic (unsourced), the stock photos, the navy/yellow/gradient graphics.
+20. **Hero video and poster:** `/public/video/hero.mp4` (muted loop, <= 3 MB, 720p) and `/public/video/hero-poster.jpg` from real Edge Isle events. Until supplied the hero shows brand-graphic layers. Each parallax layer in `src/components/home/hero-layers/` can be swapped for a real photo.

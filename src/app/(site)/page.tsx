@@ -5,6 +5,7 @@ import { MediaSlot } from "@/components/media-slot";
 import { Section } from "@/components/section";
 import { ButtonLink } from "@/components/ui/button";
 import { GolfBand } from "@/components/home/golf-band";
+import { Hero } from "@/components/home/hero";
 import {
   BRAND,
   CONTACT,
@@ -42,32 +43,8 @@ const FEATURED_WORK = [
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero: headline, supporting line, two buttons, event/golf media */}
-      <Section
-        id="hero"
-        level={1}
-        tone="black"
-        eyebrow={BRAND.tagline}
-        title={HOME_COPY.headline}
-        headingClassName="mb-6 max-w-5xl"
-        className="[&>div]:pt-8 md:[&>div]:pt-12"
-      >
-        <p className="text-muted-ui mb-6 max-w-prose text-lg md:text-xl">
-          {HOME_COPY.supportingLine}
-        </p>
-        <div className="mb-8 flex flex-wrap gap-3">
-          <ButtonLink href="/start-a-project" size="lg" arrow>
-            {HOME_COPY.primaryCta}
-          </ButtonLink>
-          <ButtonLink href="/work" size="lg" variant="onDark">
-            {HOME_COPY.secondaryCta}
-          </ButtonLink>
-        </div>
-        <MediaSlot
-          aspect="aspect-[4/3] md:aspect-video"
-          label="Hero: muted event or golf video loop on desktop, still poster on mobile (16:9), supplied by Edge Isle"
-        />
-      </Section>
+      {/* 1. Hero: full-screen parallax block with its own services strip */}
+      <Hero />
 
       {/* 2. Six services */}
       <Section id="what-we-do" title="What we do" eyebrow="Six capabilities, one contact">

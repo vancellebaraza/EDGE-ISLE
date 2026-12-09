@@ -71,7 +71,7 @@ Minimum width: 120px for the full logo, 32px for the mark. Clear space = height 
 - **Product card:** square photo (plain first, branded mock-up on hover/focus), name, MOQ, "Add to quote".
 - **Stat:** large serif number in white on dark, label in muted Inter.
 - **MediaSlot:** a dark surface with a soft gradient, a faint Edge Isle mark and a small quiet label like "Golf event photo, 16:9, supplied by Edge Isle". No dashed borders anywhere. Development builds only. In production an empty image slot hides its section.
-- **WhatsApp button:** fixed bottom-right, 56px, WhatsApp green is allowed here only. Above the mobile sticky CTA bar, never covering it.
+- **WhatsApp button:** floating, fixed to the right edge on every page (mounted in `SiteShell`, `components/site/whatsapp-button.tsx`). 56px, the real WhatsApp glyph in white on WhatsApp green (`#25D366`, allowed here only), opens `wa.me` in a new tab. Never covers a sticky mobile CTA bar if one is added.
 - **Forms:** labels above fields, 48px inputs, error text in black with an orange icon (not orange text), step progress as "Step 2 of 4" plus a bar.
 
 ## Motion
@@ -79,8 +79,9 @@ Minimum width: 120px for the full logo, 32px for the mark. Clear space = height 
 - Section reveal: fade + 16px rise, 400ms, `ease-out`, once, staggered 60ms in grids. Use `motion/react` `whileInView`.
 - Count-up on the proof strip: 1.2s, runs once when 50% visible, formats `4,000+` correctly.
 - Logo wall: CSS marquee ~40s per loop, pauses on hover/focus.
-- Hero: muted looping video on desktop only (≤ 3 MB, 720p, poster first); static poster on mobile.
-- **No:** sliders/carousels for hero, parallax on text, scroll-jacking, page-wide smooth scroll, bouncy springs.
+- **Hero:** one full-screen block (100svh). Layered brand-graphic parallax (gradient, large mark, orange/black shapes; each layer its own file in `home/hero-layers/`), the headline as the middle layer, a dark readability gradient under the text, optional muted looping video behind everything (`/public/video/hero.mp4` + `hero-poster.jpg`, desktop only, off under reduced motion or save-data, plays only on screen; absent file = brand layers show). Header is transparent over the hero and frosted after it. A frosted strip at the bottom lists the six services and a Start a project button.
+- **Smooth scroll:** Lenis site-wide (one instance, GSAP ticker), off under reduced motion.
+- **No:** sliders/carousels for hero, scroll-jacking, bouncy springs. Parallax only in the hero and the Golf band.
 - Everything is off under `prefers-reduced-motion: reduce` (show final states immediately).
 
 ## Imagery

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { SITE_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +31,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={cn(instrumentSerif.variable, inter.variable, "antialiased")}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }

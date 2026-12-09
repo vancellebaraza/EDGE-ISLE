@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { BRAND, CONTACT, INSIGHTS_LIVE, MAIN_NAV } from "@/lib/constants";
 import { ButtonLink } from "@/components/ui/button";
+import { HeaderFrame } from "@/components/site/header-frame";
 import { MobileNav } from "@/components/site/mobile-nav";
+import { WhatsAppButton } from "@/components/site/whatsapp-button";
 
 /**
  * Shared chrome: skip link, header, <main id="main">, footer.
@@ -20,13 +22,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <WhatsAppButton />
     </>
   );
 }
 
 function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-black/60 text-white backdrop-blur-xl backdrop-saturate-150">
+    <HeaderFrame>
       <div className="mx-auto flex max-w-site items-center justify-between gap-6 px-5 py-2 sm:px-8 lg:px-12">
         <Link href="/" aria-label={`${BRAND.name}, home`} className="shrink-0 py-1">
           <Image
@@ -60,7 +63,7 @@ function SiteHeader() {
         </ButtonLink>
         <MobileNav />
       </div>
-    </header>
+    </HeaderFrame>
   );
 }
 

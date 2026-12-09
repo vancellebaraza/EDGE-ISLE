@@ -66,7 +66,7 @@ const AnimatedBand = dynamic(
 export function GolfBand() {
   return (
     <section id="golf" aria-labelledby="golf-heading">
-      <AnimatedBand layers={layers} smoothScroll={false} />
+      <AnimatedBand layers={layers} />
     </section>
   );
 }
