@@ -33,8 +33,26 @@ export function ParallaxScrolling({
 
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Inside a cover-over stack (home/stacked-sections.tsx) this section is pinned, so its own
+        // position on screen stops changing and could not drive the parallax. Follow the covering
+        // section instead: from this section entering the screen until the cover reaches the top.
+        const stackLayer = trigger.closest<HTMLElement>("[data-stack-layer][data-pinned]");
+        const cover = stackLayer?.nextElementSibling;
         const tl = gsap.timeline({
-          scrollTrigger: { trigger, start: "top top", end: "bottom top", scrub: true },
+          scrollTrigger:
+            stackLayer && cover instanceof HTMLElement
+              ? {
+                  trigger: cover,
+                  start: () =>
+                    cover.getBoundingClientRect().top +
+                    window.scrollY -
+                    stackLayer.offsetHeight -
+                    window.innerHeight,
+                  end: () => cover.getBoundingClientRect().top + window.scrollY,
+                  scrub: true,
+                  invalidateOnRefresh: true,
+                }
+              : { trigger, start: "top top", end: "bottom top", scrub: true },
         });
         gsap.utils.toArray<HTMLElement>("[data-parallax-speed]", trigger).forEach((el) => {
           tl.to(el, { yPercent: Number(el.dataset.parallaxSpeed), ease: "none" }, 0);

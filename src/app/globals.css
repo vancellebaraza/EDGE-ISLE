@@ -333,15 +333,16 @@ html[data-menu-open="true"] .wa-float {
 
 /* ------------------------------------------------------------------
    Cover-over stack (components/home/stacked-sections.tsx). Only active when the component sets
-   data-stack="on" (motion allowed + JS). --stack-under-h is the pinned section's measured height.
-   If it is taller than the screen the pin offset goes negative, so it pins by its bottom edge and
-   all of it can be read first. svh keeps it steady while mobile browser bars show and hide.
+   data-stack="on" (motion allowed + JS). Each section sets its own measured height as --stack-h.
+   If a pinned section is taller than the screen the pin offset goes negative, so it pins by its
+   bottom edge and all of it can be read first. svh keeps it steady while mobile browser bars show
+   and hide.
    ------------------------------------------------------------------ */
-.stack[data-stack="on"] .stack-under {
+.stack[data-stack="on"] > [data-stack-layer][data-pinned] {
   position: sticky;
-  top: min(0px, calc(100svh - var(--stack-under-h, 100svh)));
+  top: min(0px, calc(100svh - var(--stack-h, 100svh)));
   transform-origin: 50% 50%;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 /* Everything motion-related is off under reduced motion: final states show immediately */
