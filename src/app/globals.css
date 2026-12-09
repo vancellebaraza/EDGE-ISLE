@@ -18,6 +18,9 @@
   --color-paper: #ffffff;
 
   --container-site: 80rem;
+
+  /* Strong ease-out for UI interactions (Emil Kowalski: never ease-in for UI) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Fonts come from next/font (see layout.tsx). `inline` so the var() resolves at use. */
@@ -143,6 +146,33 @@
   /* Eyebrow / tagline: tracked uppercase */
   .eyebrow {
     @apply font-display text-sm font-semibold tracking-[0.3em] uppercase;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Section reveal: fade + 16px rise as the element enters the viewport.
+   Pure CSS (scroll-driven), so no JS ships for it, content is visible by default,
+   and it only runs where animation-timeline is supported and motion is allowed.
+   Stagger a grid by setting style={{ "--i": index }} on each child.
+   ------------------------------------------------------------------ */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(35% + var(--i, 0) * 6%);
+    }
   }
 }
 

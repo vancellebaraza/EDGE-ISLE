@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND, CONTACT, INSIGHTS_LIVE, MAIN_NAV } from "@/lib/constants";
-import { ButtonLink } from "@/components/section";
+import { ButtonLink } from "@/components/ui/button";
+import { MobileNav } from "@/components/site/mobile-nav";
 
 /**
  * Shared chrome: skip link, header, <main id="main">, footer.
- * Used by the (site) layout and by not-found.tsx, which renders under the root layout
+ * Used by the (site) layout and by the root not-found.tsx, which renders outside (site)
  * and would otherwise lose the header and footer.
  */
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -25,9 +26,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
 function SiteHeader() {
   return (
-    <header className="border-b border-grey-25 bg-paper">
-      <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3 sm:px-8 lg:px-12">
-        <Link href="/" aria-label={`${BRAND.name}, home`} className="shrink-0">
+    <header className="relative z-40 border-b border-grey-25 bg-paper">
+      <div className="mx-auto flex max-w-site items-center justify-between gap-6 px-5 py-2 sm:px-8 lg:px-12">
+        <Link href="/" aria-label={`${BRAND.name}, home`} className="shrink-0 py-1">
           <Image
             src="/brand/edge-isle-logo.svg"
             alt=""
@@ -35,21 +36,29 @@ function SiteHeader() {
             height={60}
             priority
             unoptimized
-            className="h-auto w-[120px] sm:w-[140px]"
+            className="h-auto w-[104px] sm:w-[132px]"
           />
         </Link>
-        <nav aria-label="Main" className="order-3 w-full md:order-none md:w-auto">
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 font-semibold">
+
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex items-center gap-8">
             {MAIN_NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-block py-2 hover:underline">
+                <Link
+                  href={item.href}
+                  className="inline-block py-3 font-display text-lg font-semibold tracking-wide uppercase decoration-brand decoration-2 underline-offset-8 hover:underline"
+                >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <ButtonLink href="/start-a-project">Start a project</ButtonLink>
+
+        <ButtonLink href="/start-a-project" className="hidden md:inline-flex">
+          Start a project
+        </ButtonLink>
+        <MobileNav />
       </div>
     </header>
   );
@@ -60,8 +69,8 @@ function SiteFooter() {
 
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-8 md:grid-cols-3 lg:px-12">
-        <div>
+      <div className="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-8 md:grid-cols-12 lg:px-12">
+        <div className="md:col-span-5">
           <Image
             src="/brand/edge-isle-logo-reversed.svg"
             alt={BRAND.name}
@@ -70,46 +79,53 @@ function SiteFooter() {
             unoptimized
             className="h-auto w-[160px]"
           />
-          <p className="eyebrow mt-4 text-grey">{BRAND.tagline}</p>
+          <p className="eyebrow mt-5 text-grey">{BRAND.tagline}</p>
         </div>
 
-        <nav aria-label="Footer">
-          <ul className="space-y-1">
+        <nav aria-label="Footer" className="md:col-span-4">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-1">
+            {MAIN_NAV.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="inline-block py-1.5 hover:underline">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             <li>
-              <Link href="/ways-to-work" className="inline-block py-1 hover:underline">
+              <Link href="/ways-to-work" className="inline-block py-1.5 hover:underline">
                 Ways to work
               </Link>
             </li>
-            {/* Insights shows only with 4+ published posts (build plan M11). */}
+            {/* Insights shows only with 4+ published posts. */}
             {INSIGHTS_LIVE ? (
               <li>
-                <Link href="/insights" className="inline-block py-1 hover:underline">
+                <Link href="/insights" className="inline-block py-1.5 hover:underline">
                   Insights
                 </Link>
               </li>
             ) : null}
             <li>
-              <Link href="/privacy" className="inline-block py-1 hover:underline">
+              <Link href="/privacy" className="inline-block py-1.5 hover:underline">
                 Privacy policy
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="inline-block py-1 hover:underline">
+              <Link href="/terms" className="inline-block py-1.5 hover:underline">
                 Terms
               </Link>
             </li>
           </ul>
         </nav>
 
-        <address className="space-y-1 not-italic">
+        <address className="space-y-1 not-italic md:col-span-3">
           <p>{CONTACT.address}</p>
           <p>
-            <a href={`mailto:${CONTACT.email}`} className="hover:underline">
+            <a href={`mailto:${CONTACT.email}`} className="inline-block py-1 hover:underline">
               {CONTACT.email}
             </a>
           </p>
           <p>
-            <a href={`tel:${CONTACT.phoneE164}`} className="hover:underline">
+            <a href={`tel:${CONTACT.phoneE164}`} className="inline-block py-1 hover:underline">
               {CONTACT.phoneDisplay}
             </a>
           </p>

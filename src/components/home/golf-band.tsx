@@ -20,10 +20,17 @@ const layers: ParallaxLayer[] = [
     className: "right-0 top-[-5%] h-[45%] w-[55%] md:w-[40%]",
   },
   {
+    type: "placeholder",
+    label: "Golf photo, layer 3 (foreground) - supplied by Edge Isle",
+    speed: 10,
+    className: "left-0 bottom-0 h-[30%] w-full",
+  },
+  {
     type: "content",
-    speed: 40,
+    // Text barely drifts so the heading and button stay inside the band at every scroll position.
+    speed: 6,
     content: (
-      <div className="mx-auto max-w-site px-5 text-center text-ink sm:px-8">
+      <div className="mx-4 max-w-site bg-grey-100/90 px-5 py-8 text-center text-ink sm:mx-auto sm:px-12">
         <h2 id="golf-heading" className="mb-6">
           Golf and events
         </h2>
@@ -41,12 +48,6 @@ const layers: ParallaxLayer[] = [
         <ButtonLink href="/services/events/golf-tournaments">Golf tournaments</ButtonLink>
       </div>
     ),
-  },
-  {
-    type: "placeholder",
-    label: "Golf photo, layer 3 (foreground) - supplied by Edge Isle",
-    speed: 10,
-    className: "left-0 bottom-0 h-[30%] w-full",
   },
 ];
 

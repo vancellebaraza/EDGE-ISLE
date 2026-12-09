@@ -1,7 +1,9 @@
-import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-type Tone = "white" | "black" | "grey";
+// Pages import ButtonLink from here; the implementation lives with the other buttons.
+export { ButtonLink } from "@/components/ui/button";
+
+type Tone = "white" | "black" | "grey" | "brand";
 
 interface SectionProps {
   /** Stable id: the heading gets `${id}-heading`, the section points at it. */
@@ -15,6 +17,9 @@ interface SectionProps {
   /** Keep the heading for screen readers only (for sections that need a label but no visible title). */
   srOnlyTitle?: boolean;
   className?: string;
+  headingClassName?: string;
+  /** Slim vertical padding for short strips such as the partner footnote. */
+  compact?: boolean;
   children?: React.ReactNode;
 }
 
@@ -22,11 +27,20 @@ const toneClasses: Record<Tone, string> = {
   white: "bg-paper text-ink",
   black: "bg-ink text-white",
   grey: "bg-grey-100 text-ink",
+  // Black on orange is 6.2:1. The focus ring flips to black inside .bg-brand (globals.css).
+  brand: "bg-brand text-ink",
+};
+
+const eyebrowTone: Record<Tone, string> = {
+  white: "text-grey-700",
+  grey: "text-grey-700",
+  black: "text-brand",
+  brand: "text-ink",
 };
 
 /**
  * One `<section>` per page block, always named by its own heading via aria-labelledby.
- * Basic skeleton styling only: bands alternate white / black / grey.
+ * Bands alternate white / black / grey, with orange used sparingly for the closing call to action.
  */
 export function Section({
   id,
@@ -36,6 +50,8 @@ export function Section({
   tone = "white",
   srOnlyTitle = false,
   className,
+  headingClassName,
+  compact = false,
   children,
 }: SectionProps) {
   const headingId = `${id}-heading`;
@@ -43,54 +59,20 @@ export function Section({
 
   return (
     <section id={id} aria-labelledby={headingId} className={cn(toneClasses[tone], className)}>
-      <div className="mx-auto w-full max-w-site px-5 py-16 sm:px-8 md:py-24 lg:px-12">
+      <div
+        className={cn(
+          "mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12",
+          compact ? "py-8 md:py-10" : "py-16 md:py-24",
+        )}
+      >
         {eyebrow && !srOnlyTitle ? (
-          <p className={cn("eyebrow mb-3", tone === "black" ? "text-brand" : "text-grey-700")}>
-            {eyebrow}
-          </p>
+          <p className={cn("eyebrow mb-3", eyebrowTone[tone])}>{eyebrow}</p>
         ) : null}
-        <Heading id={headingId} className={cn(srOnlyTitle && "sr-only", !srOnlyTitle && "mb-8")}>
+        <Heading id={headingId} className={cn(srOnlyTitle ? "sr-only" : "mb-8", headingClassName)}>
           {title}
         </Heading>
         {children}
       </div>
     </section>
-  );
-}
-
-/** Link-style button for the skeleton. Real Button variants arrive in M2. */
-export function ButtonLink({
-  href,
-  children,
-  variant = "primary",
-  className,
-}: {
-  href: string;
-  children: React.ReactNode;
-  variant?: "primary" | "secondary" | "onDark";
-  className?: string;
-}) {
-  const variants = {
-    primary: "bg-brand text-ink hover:bg-brand-hover",
-    secondary: "bg-ink text-white hover:bg-ink-soft",
-    onDark: "bg-white text-ink hover:bg-grey-100",
-  } as const;
-  const classes = cn(
-    "inline-flex min-h-12 items-center justify-center px-6 py-3 font-semibold transition-[background-color,transform] duration-150 active:scale-[0.98]",
-    variants[variant],
-    className,
-  );
-  // Internal routes use next/link; wa.me, tel: and mailto: stay plain anchors.
-  if (href.startsWith("/")) {
-    return (
-      <Link href={href} className={classes}>
-        {children}
-      </Link>
-    );
-  }
-  return (
-    <a href={href} className={classes}>
-      {children}
-    </a>
   );
 }
