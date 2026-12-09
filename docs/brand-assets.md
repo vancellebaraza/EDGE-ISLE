@@ -2,7 +2,7 @@
 
 Extracted as true vectors from `Edge_Isle_Logo_Final_Artwork_101.pdf` (Option 3, full colour on white). Orange set to the brief's `#F15A22`; black is the artwork's `#231F20`.
 
-| File | Use | Moves to (M0) |
+| File | Use | Location |
 |---|---|---|
 | `edge-isle-logo.svg` / `.png` | Full-colour logo on white or light grey | `public/brand/` |
 | `edge-isle-logo-reversed.svg` / `.png` | White lettering for black bands and dark footer (bird stays orange, eye stays dark) | `public/brand/` |

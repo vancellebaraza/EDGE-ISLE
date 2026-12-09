@@ -43,7 +43,7 @@ The brief cites a **"2025 Agency Profile"** and a **"2025 portfolio deck"**. We 
 11. **Privacy policy and terms:** we'll draft them in line with the Kenya Data Protection Act 2019. Edge Isle should have them reviewed by their lawyer before launch.
 12. **Hero headline:** go with the recommended option 1 ("One team. From first idea to final photo.")?
 
-## Added during the M0 page skeleton
+## Added during the page skeleton
 
 Every place the skeleton shows a `[CONTENT NEEDED: ...]` note or a `MediaSlot` maps to one of the rows above, plus these new items:
 
@@ -53,7 +53,7 @@ Every place the skeleton shows a `[CONTENT NEEDED: ...]` note or a `MediaSlot` m
 16. **Collection membership:** which products belong to Golf Day Kit, Conference Delegate Pack, Staff Onboarding Pack and Corporate Year-End Gifts.
 17. **Case study capability tags and "related services"** for each of the six launch case studies (drives the Work filter). Falls under item 7 but is called out because the filter can't be tested without it.
 18. **Thank-you page wording** for the project and quote confirmations (reference number layout, response-time promise; see question 8).
-19. **Cloudflare account:** wrangler is not logged in on this machine. An Edge Isle-owned Cloudflare account (`info@edgeisle.co.ke`) is needed before the real deploy; the M0 placeholder deploy waits for a go-ahead on which account to use.
+19. **Cloudflare account and cache:** Cloudflare will build from GitHub, so an Edge Isle-owned Cloudflare account (`info@edgeisle.co.ke`) is needed. Also confirm whether time-based refresh of Sanity content is acceptable without an incremental cache: on Workers, pages may then render on every request instead of being cached.
 
 ## Things the 2020 profile says that must NOT appear on the site
 
