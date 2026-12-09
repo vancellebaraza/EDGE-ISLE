@@ -317,6 +317,13 @@
   }
 }
 
+/* Short fade + rise for content that replaces other content (e.g. the form's success message) */
+@media (prefers-reduced-motion: no-preference) {
+  .enter-fade {
+    animation: menu-item-in 220ms var(--ease-out) both;
+  }
+}
+
 /* The floating WhatsApp button hides while the mobile menu is open */
 html[data-menu-open="true"] .wa-float {
   opacity: 0;

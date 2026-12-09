@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, MessageCircle, Phone } from "lucide-react";
+import { ContactForm } from "@/components/forms/contact-form";
 import { ContentNeeded, MediaSlot } from "@/components/media-slot";
 import { Section } from "@/components/section";
 import { BackgroundPaths } from "@/components/ui/background-paths";
@@ -49,20 +50,17 @@ export default function ContactPage() {
             </p>
           </address>
 
-          {/* The existing "Send us a brief" content, in a frosted glass card */}
+          {/* The enquiry form, in a frosted glass card */}
           <div className="glass max-w-2xl p-6 md:p-8">
-            <h2 className="mb-4 text-4xl">Send us a brief</h2>
-            <p className="mb-4">
-              Our multi-step project brief lives on{" "}
-              <Link href="/start-a-project" className="font-medium underline underline-offset-4">
+            <h2 className="mb-2 text-4xl">Send us a message</h2>
+            <p className="text-muted-ui mb-6">
+              Planning a project? The{" "}
+              <Link href="/start-a-project" className="font-medium text-white underline underline-offset-4">
                 Start a project
-              </Link>
-              .
+              </Link>{" "}
+              brief takes you through it step by step.
             </p>
-            <ContentNeeded>
-              An on-page contact form (Zod, Turnstile and Resend) is built with the forms work. Only
-              the project brief link exists today
-            </ContentNeeded>
+            <ContactForm />
           </div>
         </div>
       </BackgroundPaths>
