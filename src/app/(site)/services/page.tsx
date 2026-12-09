@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { MediaCard } from "@/components/media-card";
 import { ButtonLink, Section } from "@/components/section";
 import { SERVICES } from "@/lib/constants";
 
@@ -19,15 +19,13 @@ export default function ServicesHubPage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service) => (
             <li key={service.slug}>
-              <Link
+              <MediaCard
+                as="h2"
                 href={`/services/${service.slug}`}
-                className="glass block h-full p-6"
-              >
-                <span className="text-muted-ui text-sm font-medium">
-                  {service.number}
-                </span>
-                <h2 className="mt-2 !text-3xl">{service.title}</h2>
-              </Link>
+                label={service.number}
+                title={service.title}
+                className="min-h-40"
+              />
             </li>
           ))}
         </ul>

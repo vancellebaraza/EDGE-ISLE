@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { MediaSlot } from "@/components/media-slot";
+import { MediaCard } from "@/components/media-card";
 import { ButtonLink, Section } from "@/components/section";
 import { MERCH_CATEGORIES, MERCH_COLLECTIONS } from "@/lib/constants";
 
@@ -17,14 +16,15 @@ export default function MerchandisePage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {MERCH_CATEGORIES.map((category) => (
             <li key={category.slug}>
-              <Link href={`/merchandise/${category.slug}`} className="glass block p-3">
-                <MediaSlot
-                  aspect="aspect-square"
-                  label={`${category.title} product photo, 1:1, supplied by Edge Isle`}
-                />
-                <h2 className="mt-3 px-1 !text-3xl">{category.title}</h2>
-                <p className="text-muted-ui mt-1 px-1 pb-1">{category.products.join(", ")}</p>
-              </Link>
+              {/* Photo needed: <category> product photo, 1:1 (docs/content-gaps.md #21). Pass `image` when supplied. */}
+              <MediaCard
+                as="h2"
+                href={`/merchandise/${category.slug}`}
+                label="Merchandise"
+                title={category.title}
+                description={category.products.join(", ")}
+                aspect="aspect-square"
+              />
             </li>
           ))}
         </ul>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ContentNeeded, MediaSlot } from "@/components/media-slot";
+import { MediaCard } from "@/components/media-card";
+import { ContentNeeded } from "@/components/media-slot";
 import { ButtonLink, Section } from "@/components/section";
 import { LAUNCH_CASE_STUDIES, WORK_FILTERS } from "@/lib/constants";
 
@@ -41,10 +42,13 @@ export default function WorkPage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {LAUNCH_CASE_STUDIES.map((study) => (
             <li key={study.slug}>
-              <Link href={`/work/${study.slug}`} className="glass block p-3">
-                <MediaSlot label={`${study.title} case study photo, 4:3, supplied by Edge Isle`} />
-                <h3 className="mt-3 px-1 pb-1">{study.title}</h3>
-              </Link>
+              {/* Photo needed: <client> case study photo, 4:3 (docs/content-gaps.md #21). Pass `image` when supplied. */}
+              <MediaCard
+                href={`/work/${study.slug}`}
+                label="Case study"
+                title={study.title}
+                cta="View case study"
+              />
             </li>
           ))}
         </ul>

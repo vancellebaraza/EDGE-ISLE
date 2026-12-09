@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MediaSlot } from "@/components/media-slot";
+import { MediaCard } from "@/components/media-card";
 import { ButtonLink, Section } from "@/components/section";
 import { PRODUCTS, findCategory } from "@/lib/catalogue";
 import { MERCH_CATEGORIES, MERCH_COLLECTIONS } from "@/lib/constants";
@@ -46,13 +45,14 @@ export default async function MerchCategoryPage({ params }: Props) {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
             <li key={product.slug}>
-              <Link href={`/merchandise/${category.slug}/${product.slug}`} className="glass block p-3">
-                <MediaSlot
-                  aspect="aspect-square"
-                  label={`${product.name} photo, plain and branded mock-up, 1:1, supplied by Edge Isle`}
-                />
-                <h2 className="mt-3 px-1 pb-1 !text-3xl">{product.name}</h2>
-              </Link>
+              {/* Photo needed: <product> plain and branded mock-up, 1:1 (docs/content-gaps.md #21). Pass `image` when supplied. */}
+              <MediaCard
+                as="h2"
+                href={`/merchandise/${category.slug}/${product.slug}`}
+                label={category.title}
+                title={product.name}
+                aspect="aspect-square"
+              />
             </li>
           ))}
         </ul>

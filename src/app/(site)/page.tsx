@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { MediaSlot } from "@/components/media-slot";
+import { MediaCard } from "@/components/media-card";
 import { Section } from "@/components/section";
 import { ButtonLink } from "@/components/ui/button";
 import { GolfBand } from "@/components/home/golf-band";
@@ -55,25 +53,13 @@ export default function HomePage() {
               className="reveal"
               style={{ "--i": i % 3 } as React.CSSProperties}
             >
-              <Link
+              <MediaCard
                 href={`/services/${service.slug}`}
-                className="glass group flex h-full flex-col p-6 hover:-translate-y-0.5"
-              >
-                <span className="text-muted-ui text-sm font-medium">
-                  {service.number}
-                </span>
-                <h3 className="mt-2 mb-3 text-3xl">{service.title}</h3>
-                <p className="text-muted-ui mb-5 text-sm leading-relaxed">
-                  {service.included.join(" · ")}
-                </p>
-                <span className="mt-auto inline-flex items-center gap-1 font-medium">
-                  Learn more
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-5 transition-transform duration-150 ease-(--ease-out) group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-                </span>
-              </Link>
+                label={service.number}
+                title={service.title}
+                description={service.included.join(" · ")}
+                cta="Learn more"
+              />
             </li>
           ))}
         </ul>
@@ -87,23 +73,14 @@ export default function HomePage() {
         <ul className="mb-8 grid gap-5 md:grid-cols-3">
           {FEATURED_WORK.map((work, i) => (
             <li key={work.slug} className="reveal" style={{ "--i": i } as React.CSSProperties}>
-              <Link href={`/work/${work.slug}`} className="glass group block p-3">
-                <div className="overflow-hidden rounded-xl">
-                  <MediaSlot
-                    label={`${work.title} case study photo, 4:3, supplied by Edge Isle`}
-                    className="transition-transform duration-300 ease-(--ease-out) group-hover:scale-[1.03]"
-                  />
-                </div>
-                <h3 className="mt-4 mb-2 px-2 text-3xl">{work.title}</h3>
-                <p className="text-muted-ui mb-3 px-2">{work.line}</p>
-                <span className="inline-flex items-center gap-1 px-2 pb-2 font-medium">
-                  View case study
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-5 transition-transform duration-150 ease-(--ease-out) group-hover:translate-x-1"
-                  />
-                </span>
-              </Link>
+              {/* Photo needed: <client> case study photo, 4:3 (docs/content-gaps.md #21). Pass `image` when supplied. */}
+              <MediaCard
+                href={`/work/${work.slug}`}
+                label="Case study"
+                title={work.title}
+                description={work.line}
+                cta="View case study"
+              />
             </li>
           ))}
         </ul>
