@@ -1,25 +1,18 @@
 import type { Metadata } from "next";
+import { NotFoundContent } from "@/components/not-found-content";
 import { SiteShell } from "@/components/site/site-shell";
-import { ButtonLink, Section } from "@/components/section";
 
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false },
 };
 
-// Lives under the root layout (not (site)), so it brings its own shell.
+// Used for URLs that match no route. It renders under the root layout, not (site),
+// so it brings its own shell. Unknown slugs inside (site) use (site)/not-found.tsx.
 export default function NotFound() {
   return (
     <SiteShell>
-      <Section id="not-found" level={1} title="Page not found">
-        <p className="mb-8 max-w-prose">We couldn&apos;t find that page.</p>
-        <div className="flex flex-wrap gap-4">
-          <ButtonLink href="/work">View our work</ButtonLink>
-          <ButtonLink href="/contact" variant="secondary">
-            Contact
-          </ButtonLink>
-        </div>
-      </Section>
+      <NotFoundContent />
     </SiteShell>
   );
 }

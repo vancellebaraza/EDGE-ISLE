@@ -43,6 +43,18 @@ The brief cites a **"2025 Agency Profile"** and a **"2025 portfolio deck"**. We 
 11. **Privacy policy and terms:** we'll draft them in line with the Kenya Data Protection Act 2019. Edge Isle should have them reviewed by their lawyer before launch.
 12. **Hero headline:** go with the recommended option 1 ("One team. From first idea to final photo.")?
 
+## Added during the M0 page skeleton
+
+Every place the skeleton shows a `[CONTENT NEEDED: ...]` note or a `MediaSlot` maps to one of the rows above, plus these new items:
+
+13. **Golf band photography:** the homepage parallax needs three layers (background, mid, and a transparent-PNG foreground) of real golf photography. Until then it shows three grey labelled blocks. The brief gives no copy for the band, so it currently holds only the heading "Golf and events", the two approved golf stats and a link to the Golf page. Confirm or supply band copy.
+14. **Partner footnote placement:** the brief says "on relevant pages" but doesn't name them. The skeleton shows it on Events, Golf, Branding/Merchandise/Production and Content/Photography/Video. Confirm.
+15. **Merchandise slugs:** product slugs are derived from the brief's product names (`polo-shirts`, `golf-shirts`, `t-shirts`, `hoodies`, `jackets`, `caps`, `bags`, `umbrellas`, `water-bottles`, `notebooks`, `executive-gift-sets`, `delegate-packs`, `welcome-packs`, `roll-up-banners`, `teardrop-flags`, `signage`, `office-branding`, `vehicle-branding`). These are proposals, and the brief lists product _types_, so Edge Isle needs to say which real products to publish.
+16. **Collection membership:** which products belong to Golf Day Kit, Conference Delegate Pack, Staff Onboarding Pack and Corporate Year-End Gifts.
+17. **Case study capability tags and "related services"** for each of the six launch case studies (drives the Work filter). Falls under item 7 but is called out because the filter can't be tested without it.
+18. **Thank-you page wording** for the project and quote confirmations (reference number layout, response-time promise; see question 8).
+19. **Cloudflare account:** wrangler is not logged in on this machine. An Edge Isle-owned Cloudflare account (`info@edgeisle.co.ke`) is needed before the real deploy; the M0 placeholder deploy waits for a go-ahead on which account to use.
+
 ## Things the 2020 profile says that must NOT appear on the site
 
 Old phone numbers (0724 75 77 16, +254 768 367300), info@edgeislegroup.com, the Feruzi, Kiambu Road address, the old 4-service list (B2B Sales & Marketing is now part of Strategy & Marketing Communications), the "68% of consumers" statistic (unsourced), the stock photos, the navy/yellow/gradient graphics.
