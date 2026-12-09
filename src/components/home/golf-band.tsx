@@ -51,9 +51,12 @@ const layers: ParallaxLayer[] = [
   },
 ];
 
+/** Full screen tall, so when it slides up it can cover the pinned section behind it completely. */
+const BAND_HEIGHT = "min-h-svh";
+
 /** Static final state: server-rendered, shown before hydration, with JS off, and if GSAP fails to load. */
 function StaticBand() {
-  return <ParallaxLayers layers={layers} />;
+  return <ParallaxLayers layers={layers} heightClassName={BAND_HEIGHT} />;
 }
 
 // GSAP only ships with this chunk, and only on the home page. `ssr: false` must live in a
@@ -66,7 +69,7 @@ const AnimatedBand = dynamic(
 export function GolfBand() {
   return (
     <section id="golf" aria-labelledby="golf-heading">
-      <AnimatedBand layers={layers} />
+      <AnimatedBand layers={layers} heightClassName={BAND_HEIGHT} />
     </section>
   );
 }

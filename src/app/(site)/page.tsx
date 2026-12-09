@@ -4,6 +4,7 @@ import { Section } from "@/components/section";
 import { ButtonLink } from "@/components/ui/button";
 import { GolfBand } from "@/components/home/golf-band";
 import { Hero } from "@/components/home/hero";
+import { StackedSections } from "@/components/home/stacked-sections";
 import {
   BRAND,
   CONTACT,
@@ -44,29 +45,31 @@ export default function HomePage() {
       {/* 1. Hero: full-screen parallax block with its own services strip */}
       <Hero />
 
-      {/* 2. Six services */}
-      <Section id="what-we-do" title="What we do" eyebrow="Six capabilities, one contact">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((service, i) => (
-            <li
-              key={service.slug}
-              className="reveal"
-              style={{ "--i": i % 3 } as React.CSSProperties}
-            >
-              <MediaCard
-                href={`/services/${service.slug}`}
-                label={service.number}
-                title={service.title}
-                description={service.included.join(" · ")}
-                cta="Learn more"
-              />
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* 3. Golf and events band: the only place the parallax is mounted */}
-      <GolfBand />
+      {/* 2 and 3. What we do stays pinned while the Golf band slides up and covers it */}
+      <StackedSections
+        under={
+                <Section id="what-we-do" title="What we do" eyebrow="Six capabilities, one contact">
+                  <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {SERVICES.map((service, i) => (
+                      <li
+                        key={service.slug}
+                        className="reveal"
+                        style={{ "--i": i % 3 } as React.CSSProperties}
+                      >
+                        <MediaCard
+                          href={`/services/${service.slug}`}
+                          label={service.number}
+                          title={service.title}
+                          description={service.included.join(" · ")}
+                          cta="Learn more"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </Section>
+        }
+        over={<GolfBand />}
+      />
 
       {/* 4. Work preview */}
       <Section id="featured-work" title="Our work" eyebrow="Featured" tone="white">
