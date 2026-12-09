@@ -5,3 +5,7 @@ node_modules
 pnpm-lock.yaml
 public
 docs
+.claude
+skills-lock.json
+AGENTS.md
+CLAUDE.md

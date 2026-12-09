@@ -134,7 +134,7 @@
 @layer components {
   /* Skip link: hidden until focused */
   .skip-link {
-    @apply bg-ink absolute top-2 left-2 z-[100] -translate-y-[200%] px-4 py-3 text-base font-semibold text-white;
+    @apply absolute top-2 left-2 z-[100] -translate-y-[200%] bg-ink px-4 py-3 text-base font-semibold text-white;
   }
   .skip-link:focus {
     @apply translate-y-0;

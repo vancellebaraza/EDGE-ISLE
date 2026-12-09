@@ -17,6 +17,7 @@ export const CONTACT = {
   address: "Milestone Building, Ridgeways, Nairobi",
   email: "info@edgeisle.co.ke",
   phoneDisplay: "0105 797 575",
+  phoneIntlDisplay: "+254 105 797 575",
   phoneE164: "+254105797575",
   whatsappE164: "+254105797575",
   whatsappNumber: "254105797575",
