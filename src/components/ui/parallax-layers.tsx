@@ -1,4 +1,5 @@
 import * as React from "react";
+import { MediaSurface } from "@/components/media-slot";
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,12 +31,12 @@ const FULL_BLEED = "left-0 top-[-17.5%] h-[117.5%] w-full";
 
 export function ParallaxLayers({
   layers,
-  heightClassName = "min-h-[80svh]",
+  heightClassName = "min-h-[28rem] md:min-h-[34rem]",
   layersRef,
   className,
 }: ParallaxLayersProps) {
   return (
-    <div className={cn("relative w-full overflow-hidden bg-ink", className)}>
+    <div className={cn("tone-dark relative w-full overflow-hidden", className)}>
       <div className={cn("relative z-[2] flex items-center justify-center", heightClassName)}>
         <div className="absolute inset-x-0 top-0 h-[120%]">
           <div ref={layersRef} className="absolute inset-0 overflow-hidden">
@@ -46,13 +47,10 @@ export function ParallaxLayers({
                   data-parallax-speed={layer.speed}
                   className={cn("absolute will-change-transform", layer.className ?? FULL_BLEED)}
                 >
-                  <div
-                    role="img"
-                    aria-label={`Placeholder: ${layer.label}`}
-                    className="flex h-full w-full items-end justify-center border-2 border-dashed border-grey-40 bg-grey-100 p-6 text-center text-sm text-grey-700"
-                  >
-                    {layer.label}
-                  </div>
+                  <MediaSurface
+                    label={layer.label}
+                    className={cn(layer.className ? "rounded-2xl border border-white/10" : "")}
+                  />
                 </div>
               ) : (
                 <div

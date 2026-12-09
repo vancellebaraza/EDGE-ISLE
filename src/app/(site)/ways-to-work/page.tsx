@@ -13,9 +13,9 @@ export default function WaysToWorkPage() {
   return (
     <>
       <Section id="ways" level={1} title="Ways to work with us">
-        <ul className="mb-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {WAYS_TO_WORK.map((way) => (
-            <li key={way.slug} className="border-t-4 border-brand bg-grey-100 p-6">
+            <li key={way.slug} className="glass p-6">
               <h2 className="mb-3 !text-3xl">{way.title}</h2>
               <ContentNeeded className="mb-4">
                 Summary and who it suits, from the 2025 Agency Profile (not yet supplied)
@@ -26,7 +26,7 @@ export default function WaysToWorkPage() {
             </li>
           ))}
         </ul>
-        <p className="font-semibold">{WAYS_TO_WORK_NOTE}</p>
+        <p className="font-medium">{WAYS_TO_WORK_NOTE}</p>
       </Section>
     </>
   );

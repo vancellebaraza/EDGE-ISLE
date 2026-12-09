@@ -1,6 +1,6 @@
 # Design system
 
-Direction from the brief: **premium, confident, photo-led.** Real Edge Isle events and products do the selling. Orange is a sharp accent on black and white. Full-width bands alternate white and black. Motion stays subtle.
+Direction from the brief: **premium, confident, photo-led.** Real Edge Isle events and products do the selling. **Premium dark.** Main bands use a near-black to charcoal gradient (`.tone-dark`) and alternate with off-white bands (`.tone-light`). Orange is only for buttons and small accents (dots, thin rules), always with a black label on orange, and never a section background. Cards and the header are frosted glass. Motion stays subtle.
 
 ## Colour tokens (Tailwind v4 `@theme` in `globals.css`)
 
@@ -12,12 +12,12 @@ Direction from the brief: **premium, confident, photo-led.** Real Edge Isle even
   --color-ink-soft: #231F20;     /* the logo's rich black: dark cards on black bands */
   --color-grey: #86878A;         /* support: captions on dark, dividers */
   --color-grey-700: #4A4B4E;     /* secondary text on white (passes AA) */
-  --color-grey-100: #F2F2F2;     /* light band, MediaSlot fill */
+  --color-grey-100: #F2F2F2;
   --color-grey-25: #C8C7C7;      /* approved 25% grey logo background */
   --color-grey-40: #A7A5A6;      /* approved 40% grey logo background */
-  --color-paper: #FFFFFF;
+  --color-paper: #F6F5F2;      /* off-white band */
 
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 ```
@@ -40,16 +40,16 @@ Primary button = orange background with **black** label. That's the safest choic
 
 ## Typography
 
-- **Display / headings:** Barlow Condensed 600–700, uppercase for H1/H2 and eyebrows, tight leading (1.0–1.05). It echoes the condensed EDGE ISLE wordmark.
-- **Tagline / eyebrows:** Barlow Condensed or Inter 500, uppercase, `tracking-[0.3em]`, like the "Y O U R  I M A G E ,  O U R  B U S I N E S S" lock-up on the profile cover.
-- **Body:** Inter 400/500, 16px minimum on mobile, 1.6 line height, 65ch max line length.
-- Fluid sizes with `clamp()`: H1 `clamp(2.75rem, 9vw, 6.5rem)`, H2 `clamp(2rem, 5vw, 3.75rem)`, H3 `1.5rem–2rem`.
+- **Headings:** Instrument Serif (one weight, 400), large, tight (line-height 1, tracking -0.025em), sentence case. No all-caps headlines, no faux bold.
+- **Body, nav, buttons, labels:** Inter 400/500, 16px minimum on mobile, 1.6 line height, 65ch max line length. Eyebrows are small Inter 500 with an orange dot.
+- Fluid sizes with `clamp()`: H1 `clamp(3rem, 8.5vw, 6.25rem)`, H2 `clamp(2.25rem, 5vw, 3.75rem)`, H3 `1.5rem–2rem`.
 
 ## Layout
 
 - Container: max `80rem` (1280px), side padding `1.25rem` mobile / `2rem` tablet / `3rem` desktop.
-- Section vertical rhythm: `py-16` mobile, `py-24` desktop. Bands alternate **white → black → white**; use `grey-100` sparingly for forms and catalogue.
-- **Swoosh divider:** a component traced from the orange swoosh under the logo (the shape is in `public/brand/edge-isle-logo.svg`, the last orange path). Use it as the section divider between major bands. Use it at most once per screen height, so it stays special.
+- Section vertical rhythm: `py-12` mobile, `py-16` desktop (`compact`: `py-6`/`py-8`). Bands alternate **dark → off-white → dark**; never two of the same tone back to back.
+- **Glass:** the sticky header and every card use `.glass` (translucent fill, `backdrop-blur`, 1px hairline border, 16px radius). The tone sets the fill and border, so text stays readable on both dark and light bands. Muted copy is `text-muted-ui`.
+- **Swoosh divider:** a component traced from the orange swoosh under the logo (the shape is in `public/brand/edge-isle-logo.svg`, the last orange path). Optional divider; the tone change already separates bands.
 - Grid: 4 columns mobile, 8 tablet, 12 desktop. Cards stack to 1 column at 360px.
 
 ## Logo usage
@@ -65,12 +65,12 @@ Minimum width: 120px for the full logo, 32px for the mark. Clear space = height 
 
 ## Components (look and behaviour)
 
-- **Buttons:** primary (orange bg, black label, 48px min height), secondary (black bg, white label; inverted on dark bands), ghost/link with an arrow that nudges 4px on hover. Press state scales to 0.98. Focus ring 2px orange + 2px offset.
-- **Service card:** number (01–06), condensed title, one-line summary, arrow. On hover the card lifts with a thin orange top border.
+- **Buttons:** pill-shaped, Inter 500. Primary (orange bg, black label, 48px min height), secondary (black bg, white label, for light bands), onDark (frosted glass, white label, for dark bands), link with an arrow that nudges 4px on hover. Press state scales to 0.98. Focus ring 2px orange + 2px offset.
+- **Service card:** number (01–06), serif title, one-line summary, arrow. Glass card; on hover the fill brightens and the card lifts 2px.
 - **Case study card:** photo (4:3) with client eyebrow, title, capability tags. Image zooms 1.03 on hover (transform only).
 - **Product card:** square photo (plain first, branded mock-up on hover/focus), name, MOQ, "Add to quote".
-- **Stat:** huge condensed number in orange on black, label in white Inter.
-- **MediaSlot:** `grey-100` block, dashed `grey-40` border, centred label like "Golf event photo, 16:9, supplied by Edge Isle". Development builds only. In production an empty image slot hides its section.
+- **Stat:** large serif number in white on dark, label in muted Inter.
+- **MediaSlot:** a dark surface with a soft gradient, a faint Edge Isle mark and a small quiet label like "Golf event photo, 16:9, supplied by Edge Isle". No dashed borders anywhere. Development builds only. In production an empty image slot hides its section.
 - **WhatsApp button:** fixed bottom-right, 56px, WhatsApp green is allowed here only. Above the mobile sticky CTA bar, never covering it.
 - **Forms:** labels above fields, 48px inputs, error text in black with an orange icon (not orange text), step progress as "Step 2 of 4" plus a bar.
 

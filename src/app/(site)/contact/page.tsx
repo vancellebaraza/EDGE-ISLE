@@ -56,7 +56,7 @@ export default function ContactPage() {
         />
       </Section>
 
-      <Section id="hours" title="Office hours" tone="grey">
+      <Section id="hours" title="Office hours" tone="white">
         <ContentNeeded>Office hours (not in the brief, ask Edge Isle)</ContentNeeded>
       </Section>
     </>

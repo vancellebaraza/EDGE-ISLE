@@ -12,10 +12,10 @@
   --color-ink-soft: #231f20; /* the logo's rich black: dark cards on black bands */
   --color-grey: #86878a; /* captions on dark, dividers. Never body text on white */
   --color-grey-700: #4a4b4e; /* secondary text on white (AA) */
-  --color-grey-100: #f2f2f2; /* light band, MediaSlot fill */
+  --color-grey-100: #f2f2f2;
   --color-grey-25: #c8c7c7; /* approved 25% grey logo background */
   --color-grey-40: #a7a5a6; /* approved 40% grey logo background */
-  --color-paper: #ffffff;
+  --color-paper: #f6f5f2; /* off-white section */
 
   --container-site: 80rem;
 
@@ -25,7 +25,7 @@
 
 /* Fonts come from next/font (see layout.tsx). `inline` so the var() resolves at use. */
 @theme inline {
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
@@ -87,37 +87,37 @@
 
   html {
     @apply font-sans;
+    font-synthesis-weight: none; /* Instrument Serif has one weight: never fake a bold */
     scroll-behavior: auto; /* no page-wide smooth scroll */
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-paper text-foreground;
     font-size: 1rem;
     line-height: 1.6;
   }
 
+  /* Headlines: Instrument Serif (one weight), large, tight, sentence case. No all-caps. */
   h1,
   h2,
   h3 {
-    @apply font-display font-bold;
-    line-height: 1.05;
-  }
-
-  h1,
-  h2 {
-    @apply uppercase;
+    @apply font-display font-normal;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
   h1 {
-    font-size: clamp(2.75rem, 9vw, 6.5rem);
+    font-size: clamp(3rem, 8.5vw, 6.25rem);
   }
 
   h2 {
-    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
   }
 
   h3 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.1;
   }
 
   /* Visible focus: 2px orange ring + 2px offset */
@@ -143,10 +143,65 @@
     @apply translate-y-0;
   }
 
-  /* Eyebrow / tagline: tracked uppercase */
+  /* Eyebrow: small quiet label with an orange dot accent (the dot is shape, not text) */
   .eyebrow {
-    @apply font-display text-sm font-semibold tracking-[0.3em] uppercase;
+    @apply inline-flex items-center gap-2 text-sm font-medium tracking-wide;
   }
+  .eyebrow::before {
+    content: "";
+    @apply size-1.5 rounded-full bg-brand;
+  }
+
+  /* Section tones. Dark = near-black to charcoal gradient; light = off-white.
+     Each tone sets the glass and muted-text variables that cards and copy read. */
+  .tone-dark {
+    background:
+      radial-gradient(60rem 28rem at 85% -10%, rgb(255 255 255 / 0.07), transparent 70%),
+      linear-gradient(165deg, #080809 0%, #141517 55%, #222326 100%);
+    color: #fff;
+    --glass-bg: rgb(255 255 255 / 0.06);
+    --glass-bg-hover: rgb(255 255 255 / 0.1);
+    --glass-border: rgb(255 255 255 / 0.12);
+    --glass-highlight: rgb(255 255 255 / 0.06);
+    --text-muted: rgb(255 255 255 / 0.7);
+  }
+  .tone-light {
+    background: var(--color-paper);
+    color: #0b0b0c;
+    --glass-bg: rgb(255 255 255 / 0.6);
+    --glass-bg-hover: rgb(255 255 255 / 0.85);
+    --glass-border: rgb(0 0 0 / 0.1);
+    --glass-highlight: rgb(255 255 255 / 0.8);
+    --text-muted: #4a4b4e;
+  }
+
+  /* Frosted card: translucent fill, backdrop blur, hairline border. Reads the tone variables. */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    @apply rounded-2xl;
+  }
+  a.glass,
+  .glass-hover {
+    transition:
+      background-color 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+  a.glass:hover,
+  .glass-hover:hover {
+    background: var(--glass-bg-hover);
+  }
+}
+
+/* Muted copy follows the tone, so text-grey-700 stays readable on dark bands.
+   Unlayered on purpose: it must beat the utility layer. */
+.text-muted-ui,
+.tone-dark .text-grey-700,
+.tone-light .text-grey-700 {
+  color: var(--text-muted);
 }
 
 /* ------------------------------------------------------------------

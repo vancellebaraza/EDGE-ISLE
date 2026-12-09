@@ -15,12 +15,12 @@ export default function WorkPage() {
     <>
       <Section id="work" level={1} title="Work">
         {/* Filter by capability. Links now; toggle buttons synced to ?filter= arrive in M7. */}
-        <nav aria-label="Filter work by capability" className="mb-10">
+        <nav aria-label="Filter work by capability" className="mb-6">
           <ul className="flex flex-wrap gap-3">
             <li>
               <Link
                 href="/work"
-                className="inline-block border-2 border-ink px-4 py-2 font-semibold"
+                className="glass inline-block rounded-full px-4 py-2 font-medium"
               >
                 All
               </Link>
@@ -29,7 +29,7 @@ export default function WorkPage() {
               <li key={filter.value}>
                 <Link
                   href={`/work?filter=${filter.value}`}
-                  className="inline-block border-2 border-ink px-4 py-2 font-semibold"
+                  className="glass inline-block rounded-full px-4 py-2 font-medium"
                 >
                   {filter.label}
                 </Link>
@@ -38,19 +38,19 @@ export default function WorkPage() {
           </ul>
         </nav>
         <h2 className="sr-only">Case studies</h2>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {LAUNCH_CASE_STUDIES.map((study) => (
             <li key={study.slug}>
-              <Link href={`/work/${study.slug}`} className="block">
+              <Link href={`/work/${study.slug}`} className="glass block p-3">
                 <MediaSlot label={`${study.title} case study photo, 4:3, supplied by Edge Isle`} />
-                <h3 className="mt-3">{study.title}</h3>
+                <h3 className="mt-3 px-1 pb-1">{study.title}</h3>
               </Link>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section id="clients" title="Clients" tone="grey">
+      <Section id="clients" title="Clients" tone="white">
         <ContentNeeded>
           Client logo wall from the 2025 portfolio deck, shown only for clients who have given
           written permission

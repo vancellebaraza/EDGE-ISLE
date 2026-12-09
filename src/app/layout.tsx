@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-const barlowCondensed = Barlow_Condensed({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-barlow-condensed",
+  weight: "400", // the only weight Instrument Serif ships; "light" comes from size and tight tracking
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn(barlowCondensed.variable, inter.variable, "antialiased")}>
+    <html lang="en" className={cn(instrumentSerif.variable, inter.variable, "antialiased")}>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

@@ -14,26 +14,26 @@ export default function MerchandisePage() {
   return (
     <>
       <Section id="categories" level={1} title="Merchandise">
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {MERCH_CATEGORIES.map((category) => (
             <li key={category.slug}>
-              <Link href={`/merchandise/${category.slug}`} className="block">
+              <Link href={`/merchandise/${category.slug}`} className="glass block p-3">
                 <MediaSlot
                   aspect="aspect-square"
                   label={`${category.title} product photo, 1:1, supplied by Edge Isle`}
                 />
-                <h2 className="mt-3 !text-3xl">{category.title}</h2>
-                <p className="mt-1 text-grey-700">{category.products.join(", ")}</p>
+                <h2 className="mt-3 px-1 !text-3xl">{category.title}</h2>
+                <p className="text-muted-ui mt-1 px-1 pb-1">{category.products.join(", ")}</p>
               </Link>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section id="collections" title="Collections" tone="grey">
+      <Section id="collections" title="Collections" tone="white">
         <ul className="grid gap-4 sm:grid-cols-2">
           {MERCH_COLLECTIONS.map((collection) => (
-            <li key={collection} className="border border-grey-25 bg-paper p-5 font-semibold">
+            <li key={collection} className="glass p-5 font-medium">
               {collection}
             </li>
           ))}

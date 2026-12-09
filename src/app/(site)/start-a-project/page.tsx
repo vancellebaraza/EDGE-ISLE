@@ -39,7 +39,7 @@ function List({ items }: { items: readonly string[] }) {
   return (
     <ul className="grid gap-x-8 sm:grid-cols-2">
       {items.map((item) => (
-        <li key={item} className="border-b border-grey-25 py-2">
+        <li key={item} className="border-b border-(--glass-border) py-2">
           {item}
         </li>
       ))}

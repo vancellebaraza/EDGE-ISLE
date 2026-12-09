@@ -21,14 +21,14 @@ export default function AboutPage() {
       {/* 2. One-partner value proposition: many suppliers vs one Edge Isle team */}
       <Section id="comparison" title="Many suppliers vs one Edge Isle team" tone="grey">
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="border border-grey-25 bg-paper p-6">
+          <div className="glass p-6">
             <h3 className="mb-3">Many suppliers</h3>
             <p>
               A designer, a printer, an event planner and a photographer, with mixed messages and
               uneven quality.
             </p>
           </div>
-          <div className="bg-ink p-6 text-white">
+          <div className="glass border-brand/40 p-6">
             <h3 className="mb-3">One Edge Isle team</h3>
             <p>
               One brief and one point of contact, so design, production and delivery match across
@@ -44,7 +44,7 @@ export default function AboutPage() {
           {VALUES.map((value) => (
             <li
               key={value}
-              className="border-t-4 border-brand pt-3 font-display text-2xl font-semibold"
+              className="glass p-4 font-display text-2xl"
             >
               {value}
             </li>
@@ -79,8 +79,8 @@ export default function AboutPage() {
       <Section id="process" title="Our process">
         <ol className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {PROCESS_STEPS.map((step, i) => (
-            <li key={step} className="border-t-4 border-ink pt-3">
-              <span className="font-display text-xl font-semibold text-grey-700">0{i + 1}</span>
+            <li key={step} className="glass p-4">
+              <span className="text-muted-ui text-sm font-medium">0{i + 1}</span>
               <h3 className="mt-1">{step}</h3>
             </li>
           ))}
@@ -95,9 +95,11 @@ export default function AboutPage() {
         <p className="mb-4 max-w-prose">
           These organisations are partners on our projects, not clients.
         </p>
-        <ul className="flex flex-wrap gap-x-8 gap-y-2 font-semibold">
+        <ul className="flex flex-wrap gap-3 font-medium">
           {PARTNERS.map((partner) => (
-            <li key={partner}>{partner}</li>
+            <li key={partner} className="glass rounded-full px-4 py-2">
+              {partner}
+            </li>
           ))}
         </ul>
       </Section>

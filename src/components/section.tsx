@@ -23,19 +23,21 @@ interface SectionProps {
   children?: React.ReactNode;
 }
 
+// Two looks: a near-black gradient and off-white. "grey", "black" and "brand" are kept as aliases
+// so existing pages keep working: grey and black render dark, white renders light.
+// Orange is never a section background any more: it is for buttons and small accents.
 const toneClasses: Record<Tone, string> = {
-  white: "bg-paper text-ink",
-  black: "bg-ink text-white",
-  grey: "bg-grey-100 text-ink",
-  // Black on orange is 6.2:1. The focus ring flips to black inside .bg-brand (globals.css).
-  brand: "bg-brand text-ink",
+  white: "tone-light",
+  grey: "tone-dark",
+  black: "tone-dark",
+  brand: "tone-dark",
 };
 
 const eyebrowTone: Record<Tone, string> = {
   white: "text-grey-700",
-  grey: "text-grey-700",
-  black: "text-brand",
-  brand: "text-ink",
+  grey: "text-white/70",
+  black: "text-white/70",
+  brand: "text-white/70",
 };
 
 /**
@@ -62,13 +64,13 @@ export function Section({
       <div
         className={cn(
           "mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12",
-          compact ? "py-8 md:py-10" : "py-16 md:py-24",
+          compact ? "py-6 md:py-8" : "py-12 md:py-16",
         )}
       >
         {eyebrow && !srOnlyTitle ? (
           <p className={cn("eyebrow mb-3", eyebrowTone[tone])}>{eyebrow}</p>
         ) : null}
-        <Heading id={headingId} className={cn(srOnlyTitle ? "sr-only" : "mb-8", headingClassName)}>
+        <Heading id={headingId} className={cn(srOnlyTitle ? "sr-only" : "mb-6 md:mb-8", headingClassName)}>
           {title}
         </Heading>
         {children}

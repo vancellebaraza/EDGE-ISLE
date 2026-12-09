@@ -26,11 +26,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
 function SiteHeader() {
   return (
-    <header className="relative z-40 border-b border-grey-25 bg-paper">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-black/60 text-white backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex max-w-site items-center justify-between gap-6 px-5 py-2 sm:px-8 lg:px-12">
         <Link href="/" aria-label={`${BRAND.name}, home`} className="shrink-0 py-1">
           <Image
-            src="/brand/edge-isle-logo.svg"
+            src="/brand/edge-isle-logo-reversed.svg"
             alt=""
             width={140}
             height={60}
@@ -46,7 +46,7 @@ function SiteHeader() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-block py-3 font-display text-lg font-semibold tracking-wide uppercase decoration-brand decoration-2 underline-offset-8 hover:underline"
+                  className="inline-block py-3 text-sm font-medium text-white/75 transition-colors duration-150 ease-(--ease-out) hover:text-white"
                 >
                   {item.label}
                 </Link>
@@ -68,8 +68,8 @@ function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-8 md:grid-cols-12 lg:px-12">
+    <footer className="tone-dark">
+      <div className="mx-auto grid max-w-site gap-8 px-5 py-10 sm:px-8 md:grid-cols-12 lg:px-12">
         <div className="md:col-span-5">
           <Image
             src="/brand/edge-isle-logo-reversed.svg"
@@ -79,38 +79,38 @@ function SiteFooter() {
             unoptimized
             className="h-auto w-[160px]"
           />
-          <p className="eyebrow mt-5 text-grey">{BRAND.tagline}</p>
+          <p className="eyebrow mt-5 text-white/70">{BRAND.tagline}</p>
         </div>
 
         <nav aria-label="Footer" className="md:col-span-4">
           <ul className="grid grid-cols-2 gap-x-6 gap-y-1">
             {MAIN_NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-block py-1.5 hover:underline">
+                <Link href={item.href} className="inline-block py-1.5 text-white/75 transition-colors duration-150 ease-(--ease-out) hover:text-white">
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/ways-to-work" className="inline-block py-1.5 hover:underline">
+              <Link href="/ways-to-work" className="inline-block py-1.5 text-white/75 transition-colors duration-150 ease-(--ease-out) hover:text-white">
                 Ways to work
               </Link>
             </li>
             {/* Insights shows only with 4+ published posts. */}
             {INSIGHTS_LIVE ? (
               <li>
-                <Link href="/insights" className="inline-block py-1.5 hover:underline">
+                <Link href="/insights" className="inline-block py-1.5 text-white/75 transition-colors duration-150 ease-(--ease-out) hover:text-white">
                   Insights
                 </Link>
               </li>
             ) : null}
             <li>
-              <Link href="/privacy" className="inline-block py-1.5 hover:underline">
+              <Link href="/privacy" className="inline-block py-1.5 text-white/75 transition-colors duration-150 ease-(--ease-out) hover:text-white">
                 Privacy policy
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="inline-block py-1.5 hover:underline">
+              <Link href="/terms" className="inline-block py-1.5 text-white/75 transition-colors duration-150 ease-(--ease-out) hover:text-white">
                 Terms
               </Link>
             </li>
@@ -120,19 +120,19 @@ function SiteFooter() {
         <address className="space-y-1 not-italic md:col-span-3">
           <p>{CONTACT.address}</p>
           <p>
-            <a href={`mailto:${CONTACT.email}`} className="inline-block py-1 hover:underline">
+            <a href={`mailto:${CONTACT.email}`} className="inline-block py-1 text-white/75 transition-colors duration-150 ease-(--ease-out) hover:text-white">
               {CONTACT.email}
             </a>
           </p>
           <p>
-            <a href={`tel:${CONTACT.phoneE164}`} className="inline-block py-1 hover:underline">
+            <a href={`tel:${CONTACT.phoneE164}`} className="inline-block py-1 text-white/75 transition-colors duration-150 ease-(--ease-out) hover:text-white">
               {CONTACT.phoneDisplay}
             </a>
           </p>
           <p>{BRAND.handle}</p>
         </address>
       </div>
-      <div className="border-t border-ink-soft">
+      <div className="border-t border-white/10">
         <p className="mx-auto max-w-site px-5 py-5 text-sm text-grey sm:px-8 lg:px-12">
           &copy; {year} {BRAND.legalName}. All rights reserved.
         </p>

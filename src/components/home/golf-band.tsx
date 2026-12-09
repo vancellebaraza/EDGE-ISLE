@@ -17,28 +17,28 @@ const layers: ParallaxLayer[] = [
     type: "placeholder",
     label: "Golf photo, layer 2 - supplied by Edge Isle",
     speed: 55,
-    className: "right-0 top-[-5%] h-[45%] w-[55%] md:w-[40%]",
+    className: "right-4 top-[2%] h-[38%] w-[45%] md:right-8 md:w-[30%]",
   },
   {
     type: "placeholder",
     label: "Golf photo, layer 3 (foreground) - supplied by Edge Isle",
     speed: 10,
-    className: "left-0 bottom-0 h-[30%] w-full",
+    className: "left-4 bottom-4 h-[24%] w-[40%] md:left-8",
   },
   {
     type: "content",
     // Text barely drifts so the heading and button stay inside the band at every scroll position.
     speed: 6,
     content: (
-      <div className="mx-4 max-w-site bg-grey-100/90 px-5 py-8 text-center text-ink sm:mx-auto sm:px-12">
+      <div className="glass mx-4 max-w-site bg-black/55 px-6 py-8 text-center text-white sm:mx-auto sm:px-12">
         <h2 id="golf-heading" className="mb-6">
           Golf and events
         </h2>
         <dl className="mb-8 flex flex-wrap justify-center gap-x-10 gap-y-4">
           {GOLF_STATS.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse">
-              <dt className="max-w-[16rem]">{stat.label}</dt>
-              <dd className="font-display text-4xl font-bold">
+              <dt className="text-muted-ui max-w-[16rem] text-sm">{stat.label}</dt>
+              <dd className="font-display text-5xl">
                 {stat.value}
                 {stat.suffix}
               </dd>

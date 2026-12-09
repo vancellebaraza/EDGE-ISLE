@@ -33,25 +33,25 @@ export default async function MerchCategoryPage({ params }: Props) {
   return (
     <>
       <Section id="products" level={1} title={category.title} eyebrow="Merchandise">
-        <p className="mb-6 text-grey-700">
+        <p className="text-muted-ui mb-4">
           Filter by collection (arrives with the catalogue build):
         </p>
-        <ul className="mb-10 flex flex-wrap gap-3" aria-label="Collections">
+        <ul className="mb-6 flex flex-wrap gap-3" aria-label="Collections">
           {MERCH_COLLECTIONS.map((collection) => (
-            <li key={collection} className="border-2 border-ink px-4 py-2 font-semibold">
+            <li key={collection} className="glass rounded-full px-4 py-2 font-medium">
               {collection}
             </li>
           ))}
         </ul>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
             <li key={product.slug}>
-              <Link href={`/merchandise/${category.slug}/${product.slug}`} className="block">
+              <Link href={`/merchandise/${category.slug}/${product.slug}`} className="glass block p-3">
                 <MediaSlot
                   aspect="aspect-square"
                   label={`${product.name} photo, plain and branded mock-up, 1:1, supplied by Edge Isle`}
                 />
-                <h2 className="mt-3 !text-3xl">{product.name}</h2>
+                <h2 className="mt-3 px-1 pb-1 !text-3xl">{product.name}</h2>
               </Link>
             </li>
           ))}

@@ -58,7 +58,7 @@ export function ServicePage({ service }: { service: Service }) {
       <Section id="included" title="What's included" tone="grey">
         <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
           {service.included.map((item) => (
-            <li key={item} className="border-b border-grey-25 py-2">
+            <li key={item} className="border-b border-(--glass-border) py-2">
               {item}
             </li>
           ))}

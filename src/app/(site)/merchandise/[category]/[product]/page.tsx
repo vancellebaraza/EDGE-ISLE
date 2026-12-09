@@ -74,7 +74,7 @@ export default async function ProductPage({ params }: Props) {
         {/* Quote basket (Zustand) is built in M9; this is the static shell. */}
         <div className="flex flex-wrap items-end gap-4">
           <div>
-            <label htmlFor="quantity" className="mb-1 block font-semibold">
+            <label htmlFor="quantity" className="mb-1 block font-medium">
               Quantity
             </label>
             <input
@@ -83,13 +83,13 @@ export default async function ProductPage({ params }: Props) {
               min={1}
               defaultValue={1}
               disabled
-              className="h-12 w-28 border-2 border-grey px-3"
+              className="h-12 w-28 rounded-lg border border-ink/30 bg-white/60 px-3"
             />
           </div>
           <button
             type="button"
             disabled
-            className="min-h-12 bg-brand px-6 py-3 font-semibold text-ink opacity-50"
+            className="min-h-12 rounded-full bg-brand px-6 py-3 font-medium text-ink opacity-50"
           >
             Add to quote
           </button>

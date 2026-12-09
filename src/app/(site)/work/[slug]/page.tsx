@@ -41,7 +41,7 @@ export default async function CaseStudyPage({ params }: Props) {
           Client details, year and summary for {study.title} (case study facts not yet supplied)
         </ContentNeeded>
         <MediaSlot
-          className="mt-8"
+          className="mt-6"
           aspect="aspect-video"
           label={`${study.title} hero photo, 16:9, supplied by Edge Isle`}
         />
@@ -67,7 +67,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </Section>
 
-      <Section id="related-services" title="Related services" tone="grey">
+      <Section id="related-services" title="Related services" tone="white">
         <ContentNeeded>
           Which of the six services this project relates to (not yet supplied)
         </ContentNeeded>

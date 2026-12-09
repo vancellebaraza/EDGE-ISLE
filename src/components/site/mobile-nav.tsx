@@ -49,16 +49,16 @@ export function MobileNav() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-50 border-b border-grey-25 bg-paper shadow-lg"
+        className="absolute inset-x-0 top-full z-50 border-b border-white/10 bg-black/80 text-white backdrop-blur-xl"
       >
         <nav aria-label="Mobile" className="px-5 py-4 sm:px-8">
           <ul>
             {MAIN_NAV.map((item) => (
-              <li key={item.href} className="border-b border-grey-25 last:border-b-0">
+              <li key={item.href} className="border-b border-white/10 last:border-b-0">
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block py-3 font-display text-2xl font-semibold uppercase"
+                  className="block py-3 text-lg font-medium text-white/90"
                 >
                   {item.label}
                 </Link>

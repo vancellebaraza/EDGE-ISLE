@@ -34,7 +34,7 @@ export default function QuotePage() {
       <Section id="quote-form" title="Your details" tone="grey">
         <ul className="mb-6 grid gap-x-8 sm:grid-cols-2">
           {QUOTE_FIELDS.map((field) => (
-            <li key={field} className="border-b border-grey-25 py-2">
+            <li key={field} className="border-b border-(--glass-border) py-2">
               {field}
             </li>
           ))}
