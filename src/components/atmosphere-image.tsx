@@ -8,15 +8,15 @@ import { cn } from "@/lib/utils";
  */
 export const ATMOSPHERE = {
   eventStage: {
-    src: "/images/atmosphere/event-stage.jpg",
+    src: "/images/atmosphere/event-stage.png",
     alt: "Dimly lit conference stage with warm spotlights, a lectern and empty rows of seats facing it",
   },
   golfFairway: {
-    src: "/images/atmosphere/golf-fairway.jpg",
+    src: "/images/atmosphere/golf-fairway.png",
     alt: "Golf fairway and flag at sunrise with mist over the course",
   },
   studioDesk: {
-    src: "/images/atmosphere/studio-desk.jpg",
+    src: "/images/atmosphere/studio-desk.png",
     alt: "Creative studio desk with an open notebook, camera, colour swatches and printed samples",
   },
 } as const;
