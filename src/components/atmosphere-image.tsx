@@ -22,7 +22,7 @@ export const ATMOSPHERE = {
 } as const;
 
 interface AtmosphereImageProps {
-  image: (typeof ATMOSPHERE)[keyof typeof ATMOSPHERE];
+  image: { src: string; alt: string };
   priority?: boolean;
   className?: string;
 }

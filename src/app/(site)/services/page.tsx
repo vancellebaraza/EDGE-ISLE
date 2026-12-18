@@ -3,6 +3,7 @@ import { AtmosphereBackdrop, ATMOSPHERE } from "@/components/atmosphere-image";
 import { MediaCard } from "@/components/media-card";
 import { ButtonLink, Section } from "@/components/section";
 import { SERVICES } from "@/lib/constants";
+import { SERVICE_IMAGES } from "@/lib/service-images";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -33,6 +34,7 @@ export default function ServicesHubPage() {
                 href={`/services/${service.slug}`}
                 label={service.number}
                 title={service.title}
+                image={SERVICE_IMAGES[service.slug]}
                 className="min-h-40"
               />
             </li>

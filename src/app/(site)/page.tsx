@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { GolfBand } from "@/components/home/golf-band";
 import { Hero } from "@/components/home/hero";
 import { StackedSections } from "@/components/home/stacked-sections";
+import { SERVICE_IMAGES } from "@/lib/service-images";
 import {
   BRAND,
   CONTACT,
@@ -68,6 +69,7 @@ export default function HomePage() {
                     label={service.number}
                     title={service.title}
                     description={service.included.join(" · ")}
+                    image={SERVICE_IMAGES[service.slug]}
                     cta="Learn more"
                   />
                 </li>

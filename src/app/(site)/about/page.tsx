@@ -4,6 +4,7 @@ import { AtmosphereBackdrop, ATMOSPHERE } from "@/components/atmosphere-image";
 import { ContentNeeded } from "@/components/media-slot";
 import { Section } from "@/components/section";
 import { BRAND_STORY, PARTNERS, PROCESS_STEPS, VALUES } from "@/lib/constants";
+import { TEAM_TABLE_IMAGE } from "@/lib/service-images";
 
 export const metadata: Metadata = {
   title: "About",
@@ -27,7 +28,12 @@ export default function AboutPage() {
       </Section>
 
       {/* 2. One-partner value proposition: many suppliers vs one Edge Isle team */}
-      <Section id="comparison" title="Many suppliers vs one Edge Isle team" tone="grey">
+      <Section
+        id="comparison"
+        title="Many suppliers vs one Edge Isle team"
+        tone="grey"
+        background={<AtmosphereBackdrop image={TEAM_TABLE_IMAGE} />}
+      >
         <div className="grid gap-6 md:grid-cols-2">
           <div className="glass p-6">
             <h3 className="mb-3">Many suppliers</h3>
