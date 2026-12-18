@@ -1,4 +1,5 @@
 import * as React from "react";
+import { AtmosphereImage, type ATMOSPHERE } from "@/components/atmosphere-image";
 import { MediaSurface } from "@/components/media-slot";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +15,12 @@ export type ParallaxLayer =
       label: string;
       speed: number;
       /** Tailwind classes that position/size the layer. Defaults to full-bleed. */
+      className?: string;
+    }
+  | {
+      type: "image";
+      image: (typeof ATMOSPHERE)[keyof typeof ATMOSPHERE];
+      speed: number;
       className?: string;
     }
   | { type: "content"; content: React.ReactNode; speed: number };
@@ -41,7 +48,16 @@ export function ParallaxLayers({
         <div className="absolute inset-x-0 top-0 h-[120%]">
           <div ref={layersRef} className="absolute inset-0 overflow-hidden">
             {layers.map((layer, i) =>
-              layer.type === "placeholder" ? (
+              layer.type === "image" ? (
+                <div
+                  key={i}
+                  data-parallax-speed={layer.speed}
+                  className={cn("absolute will-change-transform", layer.className ?? FULL_BLEED)}
+                >
+                  <AtmosphereImage image={layer.image} />
+                  <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
+                </div>
+              ) : layer.type === "placeholder" ? (
                 <div
                   key={i}
                   data-parallax-speed={layer.speed}

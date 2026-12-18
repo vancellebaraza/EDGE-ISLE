@@ -2,17 +2,15 @@
 
 import dynamic from "next/dynamic";
 import { ButtonLink } from "@/components/section";
+import { ATMOSPHERE } from "@/components/atmosphere-image";
 import { ParallaxLayers, type ParallaxLayer } from "@/components/ui/parallax-layers";
 import { STATS } from "@/lib/constants";
 
 const GOLF_STATS = [STATS[3], STATS[4]];
 
 const layers: ParallaxLayer[] = [
-  {
-    type: "placeholder",
-    label: "Golf photo, layer 1 - supplied by Edge Isle",
-    speed: 70,
-  },
+  // Temporary AI-generated background (docs/content-gaps.md #22).
+  { type: "image", image: ATMOSPHERE.golfFairway, speed: 70 },
   {
     type: "placeholder",
     label: "Golf photo, layer 2 - supplied by Edge Isle",

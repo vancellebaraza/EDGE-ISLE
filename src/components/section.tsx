@@ -20,6 +20,8 @@ interface SectionProps {
   headingClassName?: string;
   /** Slim vertical padding for short strips such as the partner footnote. */
   compact?: boolean;
+  /** Optional background (e.g. AtmosphereBackdrop). Use with a dark tone. */
+  background?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -54,13 +56,19 @@ export function Section({
   className,
   headingClassName,
   compact = false,
+  background,
   children,
 }: SectionProps) {
   const headingId = `${id}-heading`;
   const Heading = level === 1 ? "h1" : "h2";
 
   return (
-    <section id={id} aria-labelledby={headingId} className={cn(toneClasses[tone], className)}>
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={cn(toneClasses[tone], background && "relative isolate overflow-hidden", className)}
+    >
+      {background}
       <div
         className={cn(
           "mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12",

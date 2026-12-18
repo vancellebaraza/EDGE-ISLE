@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { AtmosphereBackdrop, ATMOSPHERE } from "@/components/atmosphere-image";
 import { ContentNeeded } from "@/components/media-slot";
 import { Section } from "@/components/section";
 import { BRAND_STORY, PARTNERS, PROCESS_STEPS, VALUES } from "@/lib/constants";
@@ -14,7 +15,14 @@ export default function AboutPage() {
   return (
     <>
       {/* 1. Brand story */}
-      <Section id="story" level={1} title="About Edge Isle" eyebrow="Brand story">
+      <Section
+        id="story"
+        level={1}
+        title="About Edge Isle"
+        eyebrow="Brand story"
+        tone="black"
+        background={<AtmosphereBackdrop image={ATMOSPHERE.studioDesk} />}
+      >
         <p className="max-w-prose text-lg">{BRAND_STORY}</p>
       </Section>
 

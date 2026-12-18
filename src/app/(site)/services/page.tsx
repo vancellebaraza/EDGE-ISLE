@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AtmosphereBackdrop, ATMOSPHERE } from "@/components/atmosphere-image";
 import { MediaCard } from "@/components/media-card";
 import { ButtonLink, Section } from "@/components/section";
 import { SERVICES } from "@/lib/constants";
@@ -12,10 +13,18 @@ export const metadata: Metadata = {
 export default function ServicesHubPage() {
   return (
     <>
-      <Section id="services" level={1} title="Services">
-        <p className="mb-6 max-w-prose text-lg">
+      <Section
+        id="services"
+        level={1}
+        title="Services"
+        tone="black"
+        background={<AtmosphereBackdrop image={ATMOSPHERE.studioDesk} />}
+      >
+        <p className="max-w-prose text-lg">
           Strategy, creative, media, events, merchandise and content under one point of contact.
         </p>
+      </Section>
+      <Section id="services-list" title="All services" srOnlyTitle>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service) => (
             <li key={service.slug}>
