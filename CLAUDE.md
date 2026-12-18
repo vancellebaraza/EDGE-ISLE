@@ -6,7 +6,7 @@ You are building the website for **Edge Isle Group** (edgeisle.co.ke), a Nairobi
 
 - **Do not invent facts.** Use only the services, clients, stats, case studies, partners and contact details in `docs/brief.md`. If something is missing, show a `[CONTENT NEEDED: ...]` note (`ContentNeeded`) and add it to `docs/content-gaps.md`. Never fill a gap by guessing.
 - **Partners are not clients.** NCIC, National Lands Commission, Infinix, University of Nairobi and Ashden Awards only appear under "Partners on our projects".
-- **No stock photography, no lorem ipsum.** Use `<MediaSlot>` (grey block labelled with the photo needed). Seed content lives only in the Sanity `development` dataset and every seeded string starts with `[DRAFT]`.
+- **No lorem ipsum. Stock photography only as temporary filler.** Old-site stock photos are allowed for now as temporary fillers in `public/images/old-site/`, to be replaced with Edge Isle's own photos. AI-generated atmosphere images stay in `public/images/atmosphere/`. Neither may be used on case studies, team or product pages. Where there is no photo, use `<MediaSlot>` (grey block labelled with the photo needed). Seed content lives only in the Sanity `development` dataset and every seeded string starts with `[DRAFT]`.
 - **Brand name is "Edge Isle"** (two words) in copy, "Edge Isle Group Ltd" in legal text. Never "Edgleisle" or "Edgeise".
 - **Contact details (only these):** Milestone Building, Ridgeways, Nairobi · info@edgeisle.co.ke · 0105 797 575 / +254 105 797 575 (phone and WhatsApp) · @edgeisle.
 - The 2020 company profile is out of date. Where it conflicts with the brief, **the brief wins**.
